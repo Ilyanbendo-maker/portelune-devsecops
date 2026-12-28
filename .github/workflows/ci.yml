@@ -1,0 +1,65 @@
+name: Pull request
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portelune-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Portelune CI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.9'
+          python-version: '3.13'
+          enable-cache: true
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ci-cache/trivy
+          key: trivy-v0.77-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: trivy-v0.77-${{ runner.os }}-
+      - name: Tester les accès, la rétention et les garde-fous
+        run: |
+          uv run --locked ruff check portelune scripts tests
+          uv run --locked ruff format --check portelune scripts tests
+          uv run --locked pytest -q
+          terraform fmt -check -recursive infra
+          for stack in platform production; do
+            terraform -chdir="infra/$stack" init -backend=false -lockfile=readonly
+            terraform -chdir="infra/$stack" validate
+          done
+      - name: Bloquer les régressions S3 avec Checkov
+        run: uvx --from checkov==3.4.14 checkov --directory infra --framework terraform --check CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56 --quiet --compact
+      - name: Appliquer les politiques Rego (Dockerfile, workflows, Terraform)
+        env:
+          CONFTEST_OUTPUT: github
+        run: |
+          bash .github/ci/install-conftest.sh "$RUNNER_TEMP/conftest-bin"
+          PATH="$RUNNER_TEMP/conftest-bin:$PATH" bash .github/ci/policy.sh
+      - name: Vérifier les dépendances verrouillées
+        run: bash .github/ci/install-trivy.sh "$RUNNER_TEMP/portelune-bin"
+      - run: bash .github/ci/scan.sh lock
+      - name: Publier le rapport Trivy
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: analyse-dependances
+          path: evidence/lock-scan.json
+          if-no-files-found: ignore
+          retention-days: 30
