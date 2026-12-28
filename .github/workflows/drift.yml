@@ -19,7 +19,8 @@ concurrency:
 
 jobs:
   audit:
-    if: github.ref == 'refs/heads/main'
+    # Skipped on copies of the repo where no AWS account is configured.
+    if: github.ref == 'refs/heads/main' && vars.PORTELUNE_AWS_ACCOUNT != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     environment: audit

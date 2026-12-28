@@ -134,9 +134,3 @@ Le SBOM CycloneDX est stocké dans le bucket S3 de state, sous `production/sboms
 2. Comparer les digests de l’événement Inspector avec production/release.json et les tâches ECS. Identifier la dépendance et vérifier la version corrigée chez l’éditeur.
 3. Corriger la dépendance ou la retirer. Pousser une PR et faire passer les tests, le scan et l’approbation habituelle.
 4. Capturer l’heure de vérification ECS du digest corrigé et calculer la durée depuis la publication. Conserver l’avis, le finding et les liens PR/run. Si le service ne peut plus être livré dans le délai, escalader au responsable et documenter la réduction du risque.
-
-## Démo préparée
-
-Le [support PDF](support-soutenance.pdf) tient dans les cinq minutes de présentation. La [vidéo de secours](demo-secours.mp4) montre en 1 min 12 le parcours local avec deux identités simulées, la pièce fictive et les refus Terraform et Trivy.
-
-Le scénario de 3 minutes utilise un PDF fictif. L’agent A crée le dossier, un navigateur candidat dépose le PDF, puis l’agent A consulte la pièce. L’agent B reçoit un refus sur ce dossier. Le contrôle présenté part du run déjà exécuté, de son digest ou de l’alerte reçue. Le plan dangereux et la CVE critique restent disponibles en secours. Pour les questions, utiliser les cinq décisions et les résultats ci-dessus.

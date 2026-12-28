@@ -1,11 +1,13 @@
 # Mises à jour automatiques des dépendances Portelune.
 # Chaque PR Dependabot passe par la même CI que les autres (tests, Trivy, Checkov, Conftest).
 # Le verrou volontairement vulnérable de fixtures/critical n'est jamais listé ici.
+# Paused on this portfolio copy: remove the open-pull-requests-limit lines to resume.
 version: 2
 
 updates:
   - package-ecosystem: github-actions
     directory: /
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly
       day: monday
@@ -21,6 +23,7 @@ updates:
 
   - package-ecosystem: uv
     directory: /
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly
       day: monday
@@ -36,12 +39,12 @@ updates:
       outillage:
         dependency-type: development
         update-types: [minor, patch]
-    open-pull-requests-limit: 5
     commit-message:
       prefix: deps
 
   - package-ecosystem: docker
     directory: /
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly
       day: monday
@@ -59,6 +62,7 @@ updates:
     directories:
       - /infra/platform
       - /infra/production
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly
       day: monday

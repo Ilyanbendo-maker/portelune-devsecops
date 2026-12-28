@@ -9,7 +9,8 @@ permissions:
 jobs:
   oidc-denial:
     name: Refus OIDC hors production
-    if: github.ref == 'refs/heads/main'
+    # Skipped on copies of the repo where no AWS account is configured.
+    if: github.ref == 'refs/heads/main' && vars.PORTELUNE_AWS_ACCOUNT != ''
     environment: oidc-verification
     permissions:
       contents: read
