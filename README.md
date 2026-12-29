@@ -1,6 +1,6 @@
 # Coffre Portelune, une chaîne DevSecOps sur AWS
 
-[![Portelune CI](https://github.com/Ilyanbendo-maker/portelune-devsecops/actions/workflows/ci.yml/badge.svg)](https://github.com/Ilyanbendo-maker/portelune-devsecops/actions/workflows/ci.yml)
+[![Portelune CI](https://github.com/Ilyanbendo-maker/pipeline-devsecops-aws/actions/workflows/ci.yml/badge.svg)](https://github.com/Ilyanbendo-maker/pipeline-devsecops-aws/actions/workflows/ci.yml)
 
 Portelune est une agence de gestion locative fictive. Dans le scénario, la boîte mail d'un agent a été piratée et les pièces justificatives de centaines de candidats ont fuité. Le projet remplace les pièce jointes par un coffre en ligne et construit la chaîne qui le livre sur AWS, du commit à la surveillance en production.
 
