@@ -2,7 +2,7 @@
 
 [![Portelune CI](https://github.com/Ilyanbendo-maker/portelune-devsecops/actions/workflows/ci.yml/badge.svg)](https://github.com/Ilyanbendo-maker/portelune-devsecops/actions/workflows/ci.yml)
 
-Portelune est une agence de gestion locative fictive. Dans le scénario, la boîte mail d'un agent a été piratée et les pièces justificatives de centaines de candidats ont fuité. Le projet remplace les pièces jointes par un coffre en ligne et construit la chaîne qui le livre sur AWS, du commit à la surveillance en production.
+Portelune est une agence de gestion locative fictive. Dans le scénario, la boîte mail d'un agent a été piratée et les pièces justificatives de centaines de candidats ont fuité. Le projet remplace les pièce jointes par un coffre en ligne et construit la chaîne qui le livre sur AWS, du commit à la surveillance en production.
 
 L'application est volontairement petite. Le travail porte sur la chaîne : ce qui est vérifié à chaque étape, ce qui bloque, et comment on prouve qu'un contrôle refuse vraiment ce qu'il doit refuser.
 
